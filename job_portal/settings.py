@@ -43,7 +43,9 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     "rest_framework",
-    "accounts"
+    "accounts",
+    "rest_framework.authtoken",
+    "job_management",
 ]
 
 MIDDLEWARE = [
@@ -132,9 +134,19 @@ STATIC_URL = 'static/'
 
 MAILERS = {
     "default": {
-        "BACKEND": "django.core.mail.backends.console.EmailBackend",
+        "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
+        "OPTIONS": {
+            "host": "smtp.gmail.com",
+            "port": 587,
+            "use_tls": True,
+            "username": os.getenv('EMAIL_HOST_USER'),
+            "password": os.getenv('EMAIL_HOST_PASSWORD'),
+            "timeout": 10,
+        },
     },
 }
+
+DEFAULT_FROM_EMAIL = os.getenv('EMAIL_HOST_USER')
 
 AUTH_USER_MODEL = 'accounts.User'
 

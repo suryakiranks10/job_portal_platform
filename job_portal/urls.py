@@ -18,10 +18,25 @@ from django.contrib import admin
 from django.urls import path
 
 from accounts.views import EmployerCreateView
+from accounts.views import EmployerProfileRetrieveUpdateDeleteView
+
+from rest_framework.authtoken.views import ObtainAuthToken
+
+from job_management.views import JobListCreateView,JobRetrieveUpdateDeleteView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
 
+    #token
+    path('token/',ObtainAuthToken.as_view()),
+
     #employer
     path("employer/",EmployerCreateView.as_view()),
+    path("employer/profile/<int:pk>/",EmployerProfileRetrieveUpdateDeleteView.as_view()),
+
+    #Job
+    path("job/",JobListCreateView.as_view()),
+    path("job/<int:pk>/",JobRetrieveUpdateDeleteView.as_view()),
+
+    
 ]

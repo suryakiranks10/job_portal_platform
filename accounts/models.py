@@ -87,7 +87,7 @@ def send_email_after_signup(sender, instance, created, **kwargs):
         send_mail(
             subject="Welcome to Job Portal",
             message="Your account has been created successfully.",
-            from_email=settings.EMAIL_HOST_USER,
+           from_email=settings.DEFAULT_FROM_EMAIL,
             recipient_list=[instance.email],
             fail_silently=False
         )
